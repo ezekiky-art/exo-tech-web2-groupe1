@@ -1,0 +1,44 @@
+<?php
+
+error_reporting(E_ALL);
+ini_set('display_errors', 1);
+
+session_start();
+
+
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+    $email = trim($_POST['email'] ?? '');
+    $password = $_POST['password'] ?? '';
+    $emailCorrect = "admin@gmail.com";
+    $passwordCorrect = "sous123";
+
+    
+    echo "Email reçu: " . htmlspecialchars($email) . "<br>";
+    echo "Password reçu: " . htmlspecialchars($password) . "<br>";
+    echo "Email attendu: " . $emailCorrect . "<br>";
+    echo "Password attendu: " . $passwordCorrect . "<br>";
+    echo "Comparaison email: " . ($email === $emailCorrect ? "OK" : "ERREUR") . "<br>";
+    echo "Comparaison password: " . ($password === $passwordCorrect ? "OK" : "ERREUR") . "<br>";
+
+    
+    if ($email === $emailCorrect && $password === $passwordCorrect) {
+        $_SESSION['admin'] = true;
+        $_SESSION['email'] = $email;
+
+        echo "<br><strong>SESSION CRÉÉE - Redirection dans 3 secondes...</strong>";
+        echo "<br>Session admin: " . $_SESSION['admin'];
+        echo '<meta http-equiv="refresh" content="3;url=admin.php">';
+        exit();
+    } else {
+       
+        echo "<br><strong style='color:red;'>IDENTIFIANTS INCORRECTS - Redirection dans 3 secondes...</strong>";
+        echo '<meta http-equiv="refresh" content="3;url=login.php?error=1">';
+        exit();
+    }
+
+} else {
+    
+    header("Location: login.php");
+    exit();
+}
+?>
